@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Pairs — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Postcard Pairs</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="hud-stat" id="hud-counter">
+        <strong id="counter-text">Found 0/7</strong>
+        <span id="remain-text">7 remain</span>
+      </div>
+      <div class="hud-stat">
+        <strong id="timer-text">0:00</strong>
+        <span id="par-text">par 1:15</span>
+        <div id="par-bar"><div id="par-fill"></div></div>
+      </div>
+      <div class="hud-stat">
+        <strong id="score-text">0</strong>
+        <span id="mistake-text">score · 0 misses</span>
+      </div>
+      <button id="hint-btn" class="pill-btn gold" type="button">Hint <span id="hint-count">×3</span></button>
+      <button id="pause-btn" class="pill-btn" type="button">Pause</button>
+      <button id="mute-btn" class="pill-btn" type="button">Sound on</button>
+      <button id="menu-btn" class="pill-btn" type="button">Postcards</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="menu-screen">
+      <div id="menu-intro">
+        <h2>Six postcards, each printed twice — almost.</h2>
+        <p>Study the pair, click every difference you spot on either picture,
+           and clear all six postcards. Fair differences, hidden in plain sight:
+           a missing cat, a swapped colour, a barrel that rolled away.</p>
+        <p id="menu-progress"></p>
+      </div>
+      <div id="level-grid"></div>
+      <div id="menu-help">
+        <span><b>Click</b> either postcard to mark a difference</span>
+        <span><b>Hover</b> for the magnifier</span>
+        <span><b>Arrows + Enter</b> keyboard hunt</span>
+        <span><b>H</b> hint · <b>P</b> pause · <b>M</b> mute</span>
+      </div>
+    </section>
+
+    <section id="play-screen" hidden>
+      <div id="level-heading">
+        <h2 id="level-name">Lantern Harbor</h2>
+        <p id="level-place">Postcard 1 · Sunset quay</p>
+        <p id="level-message" role="status" aria-live="polite">Find every difference between the two postcards.</p>
+      </div>
+      <div id="panels">
+        <figure class="panel-card">
+          <figcaption>Original</figcaption>
+          <canvas id="panel-left" width="600" height="540"
+            aria-label="Original postcard. Click a difference."></canvas>
+        </figure>
+        <div id="versus" aria-hidden="true">vs</div>
+        <figure class="panel-card">
+          <figcaption>Almost the same…</figcaption>
+          <canvas id="panel-right" width="600" height="540"
+            aria-label="Second postcard with differences hidden in it. Click a difference."></canvas>
+        </figure>
+      </div>
+      <div id="checklist-bar">
+        <span id="checklist-label">Differences</span>
+        <ul id="checklist"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <h2 id="overlay-title">Paused</h2>
+      <div id="overlay-body"></div>
+      <div id="overlay-actions"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
